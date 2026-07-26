@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Restaurant": {
+      "title": "Restaurant",
+      "description": "Details about a food establishment",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "rating": { "type": "number" },
+        "deliveryTime": { "type": "string" },
+        "category": { "type": "string" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["name", "image", "rating", "category"]
+    },
+    "MenuItem": {
+      "title": "Menu Item",
+      "description": "A specific food item in a restaurant's menu",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" },
+        "category": { "type": "string" },
+        "isVegan": { "type": "boolean" }
+      },
+      "required": ["name", "price", "category"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A food delivery order",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "restaurantId": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "preparing", "delivering", "delivered"] },
+        "deliveryType": { "type": "string", "enum": ["standard", "express", "scheduled"] },
+        "deliveryFee": { "type": "number" },
+        "scheduledTime": { "type": "string", "format": "date-time" },
+        "driverLocation": { 
+          "type": "object", 
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "driverName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "total", "status"]
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "loyaltyPoints": { "type": "number", "description": "Points earned through orders" },
+        "favorites": { "type": "array", "description": "List of favorite restaurant IDs" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrator",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "manager"] }
+      },
+      "required": ["email"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A user's rating and review for a restaurant or dish",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userDisplayName": { "type": "string" },
+        "restaurantId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "restaurantId", "rating"]
+    }
+  },
+  "firestore": {
+    "admins": {
+      "schema": "Admin",
+      "description": "List of authorized administrators"
+    },
+    "restaurants": {
+      "schema": "Restaurant",
+      "description": "List of available restaurants"
+    },
+    "restaurants/{restaurantId}/menu": {
+      "schema": "MenuItem",
+      "description": "Menu for a specific restaurant"
+    },
+    "restaurants/{restaurantId}/reviews": {
+      "schema": "Review",
+      "description": "Reviews for a specific restaurant"
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "User order history"
+    },
+    "users": {
+        "schema": "User",
+        "description": "User profiles"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "CraveDash",
+  "description": "A premium food delivery experience with AI-powered recommendations and real-time order tracking.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "Firebase",
+    "Gemini AI"
+  ]
+}
